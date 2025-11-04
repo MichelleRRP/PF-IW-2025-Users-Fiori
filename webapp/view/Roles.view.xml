@@ -1,0 +1,145 @@
+<mvc:View
+    controllerName="com.my.users.controller.Roles"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:t="sap.ui.table"
+    xmlns:l="sap.ui.layout"
+    displayBlock="true"
+>
+    <Page
+        id="page"
+        title="Gestión de Aplicaciones y Roles"
+    >
+        <!-- Encabezado: selección de aplicación -->
+        <subHeader>
+            <Toolbar>
+                <Label text="Seleccionar Aplicación:" class="sapUiTinyMarginEnd" />
+                <Select
+                    id="appSelector"
+                    forceSelection="false"
+                    width="400px"
+                    change=".onAppSelectionChange"
+                    selectedKey="{viewModel>/selectedAppId}"
+                    items="{viewModel>/applications}"
+                >
+                    <core:Item key="{viewModel>APPID}" text="{viewModel>AppName}" />
+                </Select>
+            </Toolbar>
+        </subHeader>
+
+        <content>
+            <l:Splitter
+                id="mainSplitter"
+                orientation="Horizontal"
+                height="calc(100vh - 92px)"
+            >
+                <l:contentAreas>
+
+                    <!-- PRIMERA TABLA: ROLES RELACIONADOS -->
+                    <l:VerticalLayout width="100%" height="100%">
+                        <l:layoutData>
+                            <l:SplitterLayoutData size="50%" />
+                        </l:layoutData>
+
+                        <ScrollContainer height="100%" vertical="true">
+                            <content>
+                                <t:Table
+                                    id="rolesTable"
+                                    rows="{viewModel>/roles}"
+                                    selectionMode="Single"
+                                    visibleRowCount="8"
+                                >
+                                    <t:toolbar>
+                                        <Toolbar>
+                                            <SearchField
+                                                width="60%"
+                                                placeholder="Buscar rol..."
+                                                liveChange=".onSearchRoles"
+                                            />
+                                            <ToolbarSpacer />
+                                            <Button icon="sap-icon://add" type="Positive" press=".onAddRole" />
+                                            <Button icon="sap-icon://edit" type="Attention" press=".onEditRole" enabled="{= !!${viewModel>/selectedRole} }" />
+                                            <Button icon="sap-icon://delete" type="Negative" press=".onDeleteRole" enabled="{= !!${viewModel>/selectedRole} }" />
+                                        </Toolbar>
+                                    </t:toolbar>
+
+                                    <t:columns>
+                                        <t:Column width="10rem">
+                                            <Label text="RoleID" />
+                                            <t:template>
+                                                <Text text="{viewModel>RoleID}" />
+                                            </t:template>
+                                        </t:Column>
+                                        <t:Column>
+                                            <Label text="Nombre de Rol" />
+                                            <t:template>
+                                                <Text text="{viewModel>RoleName}" />
+                                            </t:template>
+                                        </t:Column>
+                                        <t:Column>
+                                            <Label text="Descripción" />
+                                            <t:template>
+                                                <Text text="{viewModel>Description}" />
+                                            </t:template>
+                                        </t:Column>
+                                    </t:columns>
+                                </t:Table>
+                            </content>
+                        </ScrollContainer>
+                    </l:VerticalLayout>
+
+
+                    <!-- SEGUNDA TABLA: APLICACIONES -->
+                    <l:VerticalLayout width="100%" height="100%">
+                        <l:layoutData>
+                            <l:SplitterLayoutData size="50%" />
+                        </l:layoutData>
+
+                        <ScrollContainer height="100%" vertical="true">
+                            <content>
+                                <t:Table
+                                    id="appsTable"
+                                    rows="{viewModel>/applications}"
+                                    selectionMode="Single"
+                                    rowSelectionChange=".onAppSelectionChange"
+                                    visibleRowCount="8"
+                                >
+                                    <t:toolbar>
+                                        <Toolbar>
+                                            <SearchField
+                                                width="60%"
+                                                placeholder="Buscar aplicación..."
+                                                liveChange=".onSearchApps"
+                                            />
+                                            <ToolbarSpacer />
+                                            <Button icon="sap-icon://add" type="Positive" press=".onAddApp" />
+                                            <Button icon="sap-icon://edit" type="Attention" press=".onEditApp" enabled="{= !!${viewModel>/selectedAppId} }" />
+                                            <Button icon="sap-icon://delete" type="Negative" press=".onDeleteApp" enabled="{= !!${viewModel>/selectedAppId} }" />
+                                        </Toolbar>
+                                    </t:toolbar>
+
+                                    <t:columns>
+                                        <t:Column width="10rem">
+                                            <Label text="APPID" />
+                                            <t:template>
+                                                <Text text="{viewModel>APPID}" />
+                                            </t:template>
+                                        </t:Column>
+                                        <t:Column>
+                                            <Label text="Aplicación" />
+                                            <t:template>
+                                                <Text text="{viewModel>AppName}" />
+                                            </t:template>
+                                        </t:Column>
+                                    </t:columns>
+                                </t:Table>
+                            </content>
+                        </ScrollContainer>
+                    </l:VerticalLayout>
+
+                </l:contentAreas>
+            </l:Splitter>
+        </content>
+    </Page>
+</mvc:View>
