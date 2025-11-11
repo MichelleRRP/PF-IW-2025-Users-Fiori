@@ -49,6 +49,7 @@
                                     rows="{viewModel>/roles}"
                                     selectionMode="Single"
                                     visibleRowCount="8"
+                                    rowSelectionChange=".onRoleSelectionChange"
                                 >
                                     <t:toolbar>
                                         <Toolbar>
@@ -62,25 +63,31 @@
                                             <Button icon="sap-icon://edit" type="Attention" press=".onEditRole" enabled="{= !!${viewModel>/selectedRole} }" />
                                             <Button icon="sap-icon://delete" type="Negative" press=".onDeleteRole" enabled="{= !!${viewModel>/selectedRole} }" />
                                         </Toolbar>
-                                    </t:toolbar>
-
+                                    </t:toolbar> 
                                     <t:columns>
-                                        <t:Column width="10rem">
-                                            <Label text="RoleID" />
+                                        
+                                        <!-- NUEVA COLUMNA CHECKBOX (isNew) -->
+                                        <t:Column width="4rem">
                                             <t:template>
-                                                <Text text="{viewModel>RoleID}" />
+                                                <!-- El CheckBox se enlaza automáticamente al campo 'isNew' del modelo -->
+                                                <CheckBox
+                                                    selected="{viewModel>isNew}"
+                                                    tooltip="Rol nuevo/modificado"
+                                                />
                                             </t:template>
                                         </t:Column>
-                                        <t:Column>
-                                            <Label text="Nombre de Rol" />
+                                        <!-- FIN NUEVA COLUMNA CHECKBOX -->
+
+                                        <t:Column width="7rem">
+                                            <Label text="RoleID" />
                                             <t:template>
-                                                <Text text="{viewModel>RoleName}" />
+                                                <Text text="{viewModel>roleId}" />
                                             </t:template>
                                         </t:Column>
                                         <t:Column>
                                             <Label text="Descripción" />
                                             <t:template>
-                                                <Text text="{viewModel>Description}" />
+                                                <Text text="{viewModel>roleName}" />
                                             </t:template>
                                         </t:Column>
                                     </t:columns>
@@ -100,7 +107,7 @@
                             <content>
                                 <t:Table
                                     id="appsTable"
-                                    rows="{viewModel>/applications}"
+                                    rows="{viewModel>/apps}"
                                     selectionMode="Single"
                                     rowSelectionChange=".onAppSelectionChange"
                                     visibleRowCount="8"
@@ -119,17 +126,29 @@
                                         </Toolbar>
                                     </t:toolbar>
 
+                                       <!-- NUEVA COLUMNA CHECKBOX (isNew) -->
+                                        <t:Column width="4rem">
+                                            <t:template>
+                                                <!-- El CheckBox se enlaza automáticamente al campo 'isNew' del modelo -->
+                                                <CheckBox
+                                                    selected="{viewModel>isNewA}"
+                                                    tooltip="Aplicacion nuevo/modificado"
+                                                />
+                                            </t:template>
+                                        </t:Column>
+                                        <!-- FIN NUEVA COLUMNA CHECKBOX -->
+
                                     <t:columns>
-                                        <t:Column width="10rem">
+                                        <t:Column width="7rem">
                                             <Label text="APPID" />
                                             <t:template>
-                                                <Text text="{viewModel>APPID}" />
+                                                <Text text="{viewModel>appId}" />
                                             </t:template>
                                         </t:Column>
                                         <t:Column>
                                             <Label text="Aplicación" />
                                             <t:template>
-                                                <Text text="{viewModel>AppName}" />
+                                                <Text text="{viewModel>appName}" />
                                             </t:template>
                                         </t:Column>
                                     </t:columns>
